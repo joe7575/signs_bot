@@ -84,8 +84,8 @@ return {
     "\n"..
     "  - Bot Sensor: Envoie un signal lorsqu'un robot passe\n"..
     "  - Node Sensor: Envoie un signal lorsqu'il détecte un nœud (nouveau)\n"..
-    "  - Crop Sensor: Envoie un signal lorsque\\, par exemple\\, le blé est complètement mûr\n"..
-    "  - Bot Chest: Envoie un signal en fonction de l'état du coffre (vide\\, plein)\n"..
+    "  - Crop Sensor (capteur de culture): Envoie un signal lorsque la croissance de la plante devant est terminée (prête à être récoltée)\n"..
+    "  - Bot Chest (capteur de l'espace de stockage du robot): Envoie un signal en fonction de l'état du coffre (vide\\, plein)\n"..
     "\n"..
     "Les actionneurs sont:\n"..
     "\n"..
@@ -270,13 +270,13 @@ return {
     "\n",
     "Les commandes sont également toutes décrites comme aide dans le nœud \"Sign command\". Tous les blocs ou panneaux qui sont définis sont pris de l'inventaire du bot. Tout bloc ou panneau retiré sera ajouté à l'inventaire du bot. '<slot>' est toujours la pile d'inventaire interne du bot (1..8).\n"..
     "\n"..
-    "    move <steps>              - avancer d'un ou plusieurs pas\n"..
-    "    cond_move                 - aller jusqu'à l'obstacle ou le panneau le plus proche\n"..
-    "    turn_left                 - tourner à gauche\n"..
-    "    turn_right                - tourner à droite\n"..
-    "    turn_around               - faire demi-tour\n"..
-    "    backward                  - reculer d'un pas\n"..
-    "    turn_off                  - éteindre le robot / retour à la boîte\n"..
+    "    move <steps>              - avance d'un ou plusieurs pas\n"..
+    "    cond_move                 - va jusqu'à l'obstacle ou le panneau le plus proche\n"..
+    "    turn_left                 - tourne à gauche\n"..
+    "    turn_right                - tourne à droite\n"..
+    "    turn_around               - fait demi-tour\n"..
+    "    backward                  - recule d'un pas\n"..
+    "    turn_off                  - éteind-toi et retourne à la boîte\n"..
     "    pause <sec>               - attendre une ou plusieurs secondes\n"..
     "    move_up                   - monter (maximum 2 fois)\n"..
     "    move_down                 - descendre\n"..
@@ -289,18 +289,18 @@ return {
     "    place_right <slot> <lvl>  - placer le bloc à droite du bot\n"..
     "    place_below <slot>        - soulever le robot et mettre le bloc sous le robot\n"..
     "    place_above <slot>        - placer le bloc au-dessus du robot\n"..
-    "    dig_front <slot> <lvl>    - enlever le bloc devant le robot\n"..
-    "    dig_left <slot> <lvl>     - enlever le bloc à gauche\n"..
-    "    dig_right <slot> <lvl>    - enlever le bloc à droite\n"..
-    "    dig_below <slot>          - enlever le bloc sous le robot\n"..
-    "    dig_above <slot>          - enlever le bloc au-dessus du robot\n"..
-    "    rotate_item <lvl> <steps> - faire tourner un bloc devant le robot\n"..
-    "    set_param2 <lvl> <param2> - définir param2 du bloc devant le robot\n"..
-    "    place_sign <slot>         - placer un panneau\n"..
-    "    place_sign_behind <slot>  - placer un panneau derrière le bot\n"..
-    "    dig_sign <slot>           - enlever le panneau\n"..
-    "    trash_sign <slot>         - Enlever le panneau\\, effacer les données et ajouter à l'inventaire d'objets\n"..
-    "    stop                      - Le bot s'arrête jusqu'à ce que le bouclier soit retiré\n"..
+    "    dig_front <slot> <lvl>    - enlève le bloc devant\n"..
+    "    dig_left <slot> <lvl>     - enlève le bloc à gauche\n"..
+    "    dig_right <slot> <lvl>    - enlève le bloc à droite\n"..
+    "    dig_below <slot>          - enlève le bloc en dessous\n"..
+    "    dig_above <slot>          - enlève le bloc au-dessus\n"..
+    "    rotate_item <lvl> <steps> - fais tourner un bloc devant le robot\n"..
+    "    set_param2 <lvl> <param2> - définis le param2 du bloc devant le robot\n"..
+    "    place_sign <slot>         - place le panneau du <slot>\n"..
+    "    place_sign_behind <slot>  - place le panneau du <slot> derrière le bot\n"..
+    "    dig_sign <slot>           - enlève le panneau\n"..
+    "    trash_sign <slot>         - Enlève le panneau\\, efface les données et ajoute à l'inventaire d'objets\n"..
+    "    stop                      - Le bot s'arrête jusqu'à ce que le panneau soit retiré\n"..
     "    pickup_items <slot>       - ramasser des objets (dans un champ de 3x3)\n"..
     "    drop_items <num> <slot>   - déposer des objets\n"..
     "    harvest                   - récolter un champ de 3x3 (agriculture)\n"..
@@ -308,7 +308,7 @@ return {
     "    sow_seed <slot>           - semer/planter un champ de 3x3\n"..
     "    plant_sapling <slot>      - planter un jeune plant devant le robot\n"..
     "    pattern                   - sauvegarder les propriétés des blocs derrière le panneau (cube de 3x3x3) comme modèle\n"..
-    "    copy <size>               - faire une copie de 3x3x3 du modèle stocké\n"..
+    "    copy <size> (<lvl>)       - fait une copie du modèle\\, taille: de 3x1 à 5x3\\, niveau (lvl) optionnel: de 0 (défaut) à 2.\n"..
     "    punch_cart                - pousser un wagonnet\n"..
     "    add_compost <slot>        - Mettre 2 feuilles dans le tonneau à compost\n"..
     "    take_compost <slot>       - Prendre un article de compost du tonneau\n"..
