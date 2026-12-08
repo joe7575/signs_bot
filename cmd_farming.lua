@@ -109,6 +109,8 @@ local function harvesting(base_pos, mem)
 					end
 				end
 			end
+		elseif signs_bot.FarmingWeeds[node.name] then
+			minetest.remove_node(pos)
 		end
 	end
 end

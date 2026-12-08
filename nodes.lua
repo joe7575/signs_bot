@@ -17,6 +17,7 @@ signs_bot.FarmingCrop = {}
 signs_bot.FarmingNeedTrellis = {}
 signs_bot.FarmingKeepTrellis = {}
 signs_bot.FarmingSpecialSoil = {}
+signs_bot.FarmingWeeds = {}
 signs_bot.TreeSaplings = {}
 
 -- inv_seed is the seed inventory name
@@ -34,6 +35,10 @@ function signs_bot.register_farming_plant(inv_seed, plantlet, crop, trellis, spe
 	end
 end
 
+function signs_bot.register_farming_weed(name)
+	signs_bot.FarmingWeeds[name] = true
+end
+
 -- inv_sapling is the sapling inventory name
 -- sapling is what has to be placed on the ground
 -- t1/t2 is needed for trees which require the node timer
@@ -43,6 +48,17 @@ end
 
 local fp = signs_bot.register_farming_plant
 local ts = signs_bot.register_tree_saplings
+local fw = signs_bot.register_farming_weed
+
+fw("farming:weed")
+fw("default:junglegrass")
+for i = 1, 5 do
+	fw("default:grass_" .. i)
+	fw("default:dry_grass_" .. i)
+end
+for i = 1, 3 do
+	fw("default:fern_" .. i)
+end
 
 
 if farming.mod ~= "redo" then
