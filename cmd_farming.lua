@@ -22,7 +22,8 @@ local bot_inv_take_item = signs_bot.bot_inv_take_item
 
 local function soil_availabe(pos, trellis, special_soil)
 	local node = minetest.get_node_or_nil(pos)
-	if node.name == (trellis or "air") then
+	if node.name == (trellis or "air")
+			or (not trellis and minetest.get_item_group(node.name, "weather_puddle") > 0) then
 		node = minetest.get_node_or_nil({x=pos.x, y=pos.y-1, z=pos.z})
 		if special_soil then
 			return node and node.name == special_soil
